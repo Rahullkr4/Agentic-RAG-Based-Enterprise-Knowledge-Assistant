@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: enterprise-knowledge-assistant
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port "$PORT" --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: REQUIRE_DEMO_TOKEN
+        value: "1"
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: DEMO_ACCESS_TOKEN
+        sync: false

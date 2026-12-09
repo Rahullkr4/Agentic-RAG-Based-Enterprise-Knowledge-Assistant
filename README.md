@@ -32,3 +32,19 @@ Context-Grounded Prompt + Structured Output Schema (Pydantic)
    │
    ▼
 Verified Answer + Source/Page Citations + Grounding Flag
+
+## Run Locally
+
+Requires Python 3.12 and a Gemini API key. Copy .env.example to .env, set GOOGLE_API_KEY privately, then run:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+Use the built-in fictional policy and ask **Who approves a work-from-home request?**
+Do not upload confidential documents; excerpts and questions are processed by Gemini.
+
+## Deploy on Render
+
+Create a Blueprint from this repository using render.yaml. Set GOOGLE_API_KEY and a strong, private DEMO_ACCESS_TOKEN in the Render Dashboard. The hosted app blocks document upload and queries until the demo token is entered. It does not need a database or a persistent disk.
